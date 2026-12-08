@@ -2,6 +2,8 @@
 
 一座可自由探索的日式幻想山谷。旅人可以在舆图上移动，切换季节和昼夜，循着线索找到四处秘境。
 
+线上体验 · [gensokyo-two.vercel.app](https://gensokyo-two.vercel.app/)
+
 ## 本地运行
 
 需要 Node.js 20.19+ 或 22.12+。
@@ -25,5 +27,5 @@ npm run dev
 
 - Vite、原生 JavaScript、CSS 和 Canvas 2D。程序运行时无需外部接口。
 - 地图独立处理指针捕获、双指缩放、视口边界和山谷步行边界。Canvas 按季节生成樱瓣、萤火、落叶和雪花，并遵循系统的减少动态效果设置。
-- 山谷舆图、封面和风物插画为本项目生成。文字、地名和秘境内容为原创。
+- 山谷舆图、封面和风物插画为本项目使用图像生成工具创作。文字、地名和秘境内容为原创。
 - 界面图标使用 [Lucide](https://lucide.dev/)（[许可](licenses/lucide.txt)）。标题字体使用 [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) 本地字符子集（[SIL OFL 1.1](licenses/noto-serif-sc.txt)）。
