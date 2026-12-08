@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f0e5" />
+    <meta
+      name="description"
+      content="穿过山岚，走进一座随四季流转的日式幻想山谷。翻开山谷舆图，寻找藏在时节里的秘境。"
+    />
+    <link rel="icon" href="/seal.svg" type="image/svg+xml" />
+    <link rel="preload" href="/art/hero.webp" as="image" />
+    <title>幻想乡 · 山谷异闻录</title>
+  </head>
+  <body>
+    <header class="masthead" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="幻想乡首页"
+          ><span class="brand-mark" data-icon="gate"></span
+          ><span><b>幻想乡</b><small>GENSOKYO</small></span></a
+        >
+        <nav aria-label="主导航" class="main-nav">
+          <a href="#atlas" aria-current="location">山谷舆图</a
+          ><a href="#seasons">四时风物</a
+          ><button type="button" data-journal>旅人手记</button>
+        </nav>
+        <button
+          type="button"
+          class="sound"
+          aria-label="开启环境音"
+          aria-pressed="false"
+        >
+          <span data-icon="volume-x"></span
+          ><span class="sound-text">环境音</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title" data-season="late">
+        <div class="hero-art"></div>
+        <div class="hero-shade"></div>
+        <canvas class="hero-particles" aria-hidden="true"></canvas>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow">
+              <span></span> 山 谷 异 闻 录 <span></span>
+            </p>
+            <h1 id="hero-title">
+              幻想乡<span class="hero-seal" aria-hidden="true">秘<br />境</span>
+            </h1>
+            <p class="hero-en">G E N S O K Y O</p>
+            <p class="hero-description">
+              穿过山岚，步入四季轮转的隐世山谷。<br />循着风与灯火，找回被时节遗忘的地方。
+            </p>
+            <a href="#atlas" class="primary hero-button"
+              ><span data-icon="compass"></span> 开始探索
+              <span class="button-arrow" data-icon="arrow-up-right"></span
+            ></a>
+          </div>
+          <div class="hero-caption">
+            <span class="caption-line"></span>
+            <div>
+              <span data-hero-season>长夏 · 山间暮色</span
+              ><small>THE HIDDEN VALLEY</small>
+            </div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#atlas" aria-label="向下查看舆图"
+          ><span></span><span data-icon="chevron-down"></span
+        ></a>
+      </section>
+
+      <section
+        class="atlas-section container"
+        id="atlas"
+        aria-labelledby="atlas-title"
+      >
+        <div class="section-heading">
+          <div class="section-index"><span>01</span><i></i> THE ATLAS</div>
+          <h2 id="atlas-title">山谷舆图<span>。</span></h2>
+          <p>循着山脊与水脉，踏访山谷里的显迹与秘境。</p>
+        </div>
+        <div class="atlas-grid">
+          <div class="atlas-main">
+            <div class="map-toolbar">
+              <span><span data-icon="map"></span> 结界内 · 山谷全图</span>
+              <div class="time-selector" aria-label="选择昼夜">
+                <button
+                  data-time="day"
+                  aria-pressed="true"
+                  title="白昼"
+                  aria-label="白昼"
+                >
+                  <span data-icon="sun"></span></button
+                ><button
+                  data-time="night"
+                  aria-pressed="false"
+                  title="夜晚"
+                  aria-label="夜晚"
+                >
+                  <span data-icon="moon"></span>
+                </button>
+              </div>
+            </div>
+            <div
+              class="map-viewport"
+              tabindex="0"
+              role="region"
+              aria-label="可平移缩放的交互地图"
+            >
+              <div class="map-layer">
+                <img
+                  src="/art/atlas.webp"
+                  width="1400"
+                  height="933"
+                  alt=""
+                  draggable="false"
+                /><canvas class="map-weather" aria-hidden="true"></canvas>
+                <div class="map-night" aria-hidden="true"></div>
+                <div class="markers"></div>
+                <div class="walker" hidden><span></span></div>
+              </div>
+              <div class="map-compass" aria-hidden="true">
+                <small>北</small><span data-icon="navigation"></span>
+              </div>
+              <div class="map-controls" aria-label="地图缩放">
+                <button data-zoom="in" title="放大" aria-label="放大">
+                  <span data-icon="plus"></span></button
+                ><button data-zoom="out" title="缩小" aria-label="缩小">
+                  <span data-icon="minus"></span></button
+                ><button
+                  data-zoom="reset"
+                  title="重置视图"
+                  aria-label="重置视图"
+                >
+                  <span data-icon="locate-fixed"></span>
+                </button>
+              </div>
+              <span class="map-scale" aria-hidden="true"
+                ><i></i><span>山谷一里</span></span
+              >
+              <div class="directions" aria-label="漫游方向键" hidden>
+                <button data-dir="up" aria-label="向北">
+                  <span data-icon="chevron-up"></span></button
+                ><button data-dir="left" aria-label="向西">
+                  <span data-icon="chevron-left"></span></button
+                ><button data-dir="down" aria-label="向南">
+                  <span data-icon="chevron-down"></span></button
+                ><button data-dir="right" aria-label="向东">
+                  <span data-icon="chevron-right"></span>
+                </button>
+              </div>
+            </div>
+            <div class="map-footer">
+              <span><i></i> 已知地标</span><span><i></i> 隐藏地点</span
+              ><span class="map-help">拖动平移 · 滚轮缩放</span>
+            </div>
+          </div>
+          <aside class="map-aside" aria-label="探索控制">
+            <div class="aside-label">
+              <span data-icon="wind"></span> 山谷时历 <small>THE ALMANAC</small>
+            </div>
+            <div class="season-select" aria-label="选择季节"></div>
+            <p class="season-note" aria-live="polite"></p>
+            <div class="aside-rule"></div>
+            <div class="progress-head">
+              <h3>秘境寻迹</h3>
+              <span class="progress-count"></span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-label="秘境发现进度"
+              aria-valuemin="0"
+              aria-valuemax="4"
+              aria-valuenow="0"
+            >
+              <span></span>
+            </div>
+            <p class="clue">同一条山路，在不同的时节会通往不同的地方。</p>
+            <button type="button" class="roam secondary" aria-pressed="false">
+              <span data-icon="footprints"></span><span>徒步漫游</span
+              ><span data-icon="arrow-up-right"></span>
+            </button>
+            <button type="button" class="journal-link" data-journal>
+              <span data-icon="book-open"></span> 翻开旅人手记
+              <span data-icon="arrow-right"></span>
+            </button>
+          </aside>
+        </div>
+        <p class="roam-hint" aria-live="polite" hidden></p>
+      </section>
+
+      <section
+        class="places-section"
+        id="seasons"
+        aria-labelledby="places-title"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-index">
+              <span>02</span><i></i> THROUGH THE SEASONS
+            </div>
+            <h2 id="places-title">四时风物<span>。</span></h2>
+            <p>沿着四季的足迹，拾起散落在山谷里的故事。</p>
+          </div>
+          <div class="place-grid"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <a class="brand" href="#top"
+          ><span class="brand-mark" data-icon="gate"></span
+          ><span><b>幻想乡</b><small>GENSOKYO</small></span></a
+        ><span>山谷异闻录 · 原创交互式幻想舆图</span
+        ><a href="#top" class="top-link"
+          >回到页首 <span data-icon="arrow-up"></span
+        ></a>
+      </div>
+    </footer>
+    <dialog class="detail-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-frame">
+        <button class="dialog-close" type="button" aria-label="关闭">
+          <span data-icon="x"></span>
+        </button>
+        <div class="dialog-body"></div>
+      </div>
+    </dialog>
+    <div class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
